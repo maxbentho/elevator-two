@@ -1,5 +1,5 @@
 ---
-import { inject } from '@vercel/analytics';
+import Analytics from '@vercel/analytics/astro';
 
 const {
 	title = 'Maxime Bentho',
@@ -14,9 +14,6 @@ const baseUrl = Astro.site?.origin || (typeof Astro.url === 'object' ? Astro.url
 const currentUrl = url || Astro.url.href;
 const fullUrl = currentUrl.startsWith('http') ? currentUrl : new URL(currentUrl, baseUrl).href;
 const fullImageUrl = image.startsWith('http') ? image : new URL(image, baseUrl).href;
-
-// Inject Vercel Analytics
-inject();
 ---
 
 <!doctype html>
@@ -84,6 +81,7 @@ inject();
 	</head>
 	<body>
 		<slot />
+		<Analytics client:load />
 	</body>
 </html>
 
@@ -102,7 +100,7 @@ inject();
 
 	html,
 	body {
-  margin: 0;
+		margin: 0;
   min-height: 100%;
   font-family: "DM Mono", "Favorit Mono", "Space Mono", monospace;
   background: #ffffff;
@@ -118,5 +116,5 @@ inject();
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   padding: 0;
-}
+	}
 </style>
