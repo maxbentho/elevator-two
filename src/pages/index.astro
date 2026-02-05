@@ -11,7 +11,7 @@ import Layout from '../layouts/Layout.astro';
 					A <span class="hover-trigger">French Amsterdam-based</span> digital product manager with 15+ years of experience.
 I enjoy working at the intersection of multiple disciplines to bring ideas to life. 
 <br> 
-<br> I bring clarity to what we build, who it serves, and why it matters.  I connect strategy, design, and tech so everything moves in the same direction. By looking at the entire journey, I create experiences that are efficient, relevant, and remarkable.
+<br> I bring clarity to what we build, who it serves, and why it matters.  I connect business, design, and tech so everything moves in the same direction. By looking at the entire journey, I create experiences that are efficient, relevant, and remarkable.
 <br><br>Feel free to check my <a href="https://www.figma.com/deck/e0dwTM7DLbpNC42dSOfnwC/portfolio--maxbentho?node-id=687-127&viewport=-9567%2C30%2C0.44&t=dnsWgodwHuVlsWRi-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer">portfolio</a>.
 				</h3>
 			</section>
@@ -98,8 +98,10 @@ I enjoy working at the intersection of multiple disciplines to bring ideas to li
 		height: auto;
 		object-fit: contain;
 		opacity: 0;
+		visibility: hidden;
 		pointer-events: none;
-		transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+		transition:
+			opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
 			transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
 			filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 		filter: blur(4px);
@@ -110,6 +112,7 @@ I enjoy working at the intersection of multiple disciplines to bring ideas to li
 
 	.page:has(.hover-trigger:hover) .hover-image {
 		opacity: 0.85;
+		visibility: visible;
 		transform: translate(-50%, -50%) scale(1);
 		filter: blur(0px);
 	}
