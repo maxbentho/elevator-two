@@ -1,0 +1,219 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const email = 'm.bentho@gmail.com';
+const requestHref = `mailto:${email}?subject=${encodeURIComponent('Portfolio access request')}&body=${encodeURIComponent(
+	"Hi Maxime,\n\nI'd like to request access to your portfolio.\n\nName:\nCompany:\nContext:\n\nThanks!"
+)}`;
+
+// Figma deck (password protected in Figma). The password prompt is handled by Figma itself.
+const deckKey = 'e0dwTM7DLbpNC42dSOfnwC';
+const deckHref = `https://www.figma.com/deck/${deckKey}/portfolio--maxbentho?node-id=687-127&scaling=min-zoom&content-scaling=fixed`;
+const embedSrc = `https://embed.figma.com/deck/${deckKey}/portfolio--maxbentho?node-id=687-127&scaling=min-zoom&content-scaling=fixed&embed-host=maxbentho`;
+---
+
+<Layout title="Portfolio — Maxime Bentho" description="Selected work 2018 – 2026. Password protected, request access by email.">
+	<div class="page">
+		<main class="split">
+			<section class="panel left">
+				<h3>
+					Sorry, not sorry. This portfolio contains confidential client work, so it is password protected.
+					<br><br>Drop me a line and I will send you the password : <a href={requestHref}>request access</a>.
+					<br><br>Already have it? <button type="button" class="link" data-open-viewer>View the portfolio</button>.
+				</h3>
+			</section>
+
+		</main>
+
+		<footer class="footer">
+			<div class="footer-column">
+				<h3><a href="/">← Back</a></h3>
+			</div>
+			<div class="footer-column footer-column-right">
+				<h3>Work selection 2018 – 2026. Proprietary &amp; confidential, please do not share or copy.</h3>
+			</div>
+		</footer>
+	</div>
+
+	<div class="viewer" data-viewer hidden>
+		<div class="viewer-bar">
+			<h3>Portfolio — maxbentho.com</h3>
+			<h3>
+				<a href={deckHref} target="_blank" rel="noopener noreferrer">Open in Figma ↗</a> |
+				<button type="button" class="link" data-close-viewer>Close</button>
+			</h3>
+		</div>
+		<iframe
+			class="viewer-frame"
+			title="Portfolio — Maxime Bentho"
+			data-src={embedSrc}
+			allowfullscreen
+		></iframe>
+	</div>
+</Layout>
+
+<script>
+	const viewer = document.querySelector<HTMLElement>('[data-viewer]');
+	const frame = viewer?.querySelector<HTMLIFrameElement>('iframe');
+
+	const open = () => {
+		if (!viewer || !frame) return;
+		if (!frame.src && frame.dataset.src) frame.src = frame.dataset.src;
+		viewer.hidden = false;
+		document.body.style.overflow = 'hidden';
+	};
+	const close = () => {
+		if (!viewer) return;
+		viewer.hidden = true;
+		document.body.style.overflow = '';
+	};
+
+	document.querySelectorAll('[data-open-viewer]').forEach((el) => el.addEventListener('click', open));
+	document.querySelectorAll('[data-close-viewer]').forEach((el) => el.addEventListener('click', close));
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && viewer && !viewer.hidden) close();
+	});
+</script>
+
+<style>
+	:root {
+		--offset: 2vw;
+		--panel-width: min(60rem, calc(100% - 2 * var(--offset)));
+	}
+
+	.page {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.split {
+		flex: 1;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-content: start;
+		padding-bottom: var(--offset);
+	}
+
+	.panel {
+		margin-top: var(--offset);
+		margin-left: var(--offset);
+		font-size: var(--text-body);
+		max-width: 660px;
+		width: var(--panel-width);
+	}
+
+	.panel.right {
+		margin-right: var(--offset);
+	}
+
+	.muted {
+		color: var(--grey);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: inherit;
+		font-weight: inherit;
+		text-transform: inherit;
+	}
+
+	a,
+	.link {
+		color: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+		transition: opacity 0.2s ease;
+	}
+
+	.link {
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		background: none;
+		border: 0;
+		padding: 0;
+	}
+
+	a:hover,
+	.link:hover {
+		opacity: 0.7;
+	}
+
+	.footer {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		padding: var(--offset);
+		padding-top: 0;
+	}
+
+	.footer-column {
+		width: var(--panel-width);
+		max-width: 660px;
+		margin-left: var(--offset);
+		font-size: var(--text-small);
+		letter-spacing: -0.0125em;
+	}
+
+	.footer-column-right {
+		margin-right: var(--offset);
+	}
+
+	.viewer {
+		position: fixed;
+		inset: 0;
+		z-index: 1000;
+		display: flex;
+		flex-direction: column;
+		background: #ffffff;
+	}
+
+	.viewer[hidden] {
+		display: none;
+	}
+
+	.viewer-bar {
+		font-size: var(--text-small);
+		letter-spacing: -0.0125em;
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: var(--offset);
+		padding-bottom: calc(var(--offset) / 2);
+	}
+
+	.viewer-frame {
+		flex: 1;
+		width: 100%;
+		border: 0;
+	}
+
+	@media (max-width: 768px) {
+		.split {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.panel {
+			margin-left: var(--offset);
+			margin-right: var(--offset);
+			font-size: 18px;
+		}
+
+		.panel.right {
+			margin-top: 2rem;
+		}
+
+		.footer {
+			display: flex;
+			flex-direction: column;
+			gap: 1.5rem;
+		}
+
+		.footer-column {
+			width: 100%;
+			margin-right: var(--offset);
+		}
+	}
+</style>

@@ -75,7 +75,7 @@ const fullImageUrl = image.startsWith('http') ? image : new URL(image, baseUrl).
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap"
 			rel="stylesheet"
 		/>
 	</head>
@@ -89,7 +89,12 @@ const fullImageUrl = image.startsWith('http') ? image : new URL(image, baseUrl).
 	:root {
 		color-scheme: light;
 		background: #ffffff;
-		color: #0b0b0b;
+		color: #333333;
+		/* Figma "ANI" tokens */
+		--ink: #333333;
+		--grey: #adadad;
+		--text-body: 20px; /* ANI/Body 20 */
+		--text-small: 16px; /* ANI/Small 16 */
 	}
 
 	*,
@@ -102,16 +107,17 @@ const fullImageUrl = image.startsWith('http') ? image : new URL(image, baseUrl).
 	body {
 		margin: 0;
   min-height: 100%;
-  font-family: "DM Mono", "Favorit Mono", "Space Mono", monospace;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   background: #ffffff;
+  color: var(--ink);
 
-  /* new values that match the screenshot */
-  font-size: 12px;
-  line-height: 1.35;
-  letter-spacing: 0.04em;
+  /* ANI/Body 20 — Inter Regular, 112% line height, -1% tracking */
+  font-size: var(--text-body);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 
-  font-weight: 300;
-  text-transform: uppercase;
+  font-weight: 400;
+  text-transform: none;
 
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

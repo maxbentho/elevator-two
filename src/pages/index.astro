@@ -12,13 +12,13 @@ import Layout from '../layouts/Layout.astro';
 I enjoy working at the intersection of multiple disciplines to bring ideas to life. 
 <br> 
 <br> I bring clarity to what we build, who it serves, and why it matters.  I connect business, design, and tech so everything moves in the same direction. By looking at the entire journey, I create experiences that are efficient, relevant, and remarkable.
-<br><br>Feel free to check my <a href="https://www.figma.com/deck/e0dwTM7DLbpNC42dSOfnwC/portfolio--maxbentho?node-id=687-127&viewport=-9567%2C30%2C0.44&t=dnsWgodwHuVlsWRi-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer">portfolio</a>.
+<br><br>Feel free to check my <a href="/portfolio">portfolio</a>.
 				</h3>
 			</section>
 
 			<section class="panel right">
 				<h3>
-					↳ Past projects : Audley Travel, Chanel, Etudes Studio, Hashgraph, Koché, Louis Vuitton, Rolex, Thom Browne, Tudor, Uber, Wajer
+					↳ Past projects : <span class="muted">Audley Travel, Brioni, Chanel, Dr. Martens, Etudes Studio, Hashgraph, Hublot, Koché, Louis Vuitton, Rolex, Suitsupply, Thom Browne, Tudor, Uber, Wajer</span>
 				</h3>
 				
 			</section>
@@ -27,7 +27,7 @@ I enjoy working at the intersection of multiple disciplines to bring ideas to li
 		<footer class="footer">
 			<div class="footer-column">
 				<h3>
-					<a href="mailto:m.bentho@gmail.com" target="_blank" rel="noopener noreferrer">EMAIL</a> | <a href="https://www.linkedin.com/in/maxbentho/" target="_blank" rel="noopener noreferrer">LINKEDIN</a> | <a href="https://www.instagram.com/maxbentho?igsh=MXF0aGxhMmp1enhrNg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+					<a href="mailto:m.bentho@gmail.com" target="_blank" rel="noopener noreferrer">Email</a> | <a href="https://www.linkedin.com/in/maxbentho/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="https://www.instagram.com/maxbentho?igsh=MXF0aGxhMmp1enhrNg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
 				</h3>
 			</div>
 			<div class="footer-column footer-column-right">
@@ -60,13 +60,17 @@ I enjoy working at the intersection of multiple disciplines to bring ideas to li
 	.panel {
 		margin-top: var(--offset);
 		margin-left: var(--offset);
-		font-size: clamp(0.85rem, 1.4vw, 1rem);
-		max-width: 55rem;
+		font-size: var(--text-body);
+		max-width: 660px;
 		width: var(--panel-width);
 	}
 
 	.panel.right {
 		margin-right: var(--offset);
+	}
+
+	.muted {
+		color: var(--grey);
 	}
 
 	h3 {
@@ -142,8 +146,10 @@ I enjoy working at the intersection of multiple disciplines to bring ideas to li
 
 	.footer-column {
 		width: var(--panel-width);
-		max-width: 55rem;
+		max-width: 660px;
 		margin-left: var(--offset);
+		font-size: var(--text-small);
+		letter-spacing: -0.0125em;
 	}
 
 	.footer-column-right {
@@ -171,7 +177,7 @@ I enjoy working at the intersection of multiple disciplines to bring ideas to li
 		.panel {
 			margin-left: var(--offset);
 			margin-right: var(--offset);
-			font-size: clamp(1rem, 2vw, 1.2rem);
+			font-size: 18px;
 		}
 
 		.panel.right {
