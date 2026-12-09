@@ -1,0 +1,10 @@
+# maxbentho.com — search engines and AI assistants are welcome on the public pages.
+# The portfolio viewer and its media are password protected (client work under NDA).
+
+User-agent: *
+Allow: /
+Disallow: /portfolio/view
+Disallow: /portfolio/unlock
+Disallow: /deck/
+
+Sitemap: https://maxbentho.com/sitemap.xml

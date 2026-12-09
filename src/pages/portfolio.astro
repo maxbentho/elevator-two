@@ -5,21 +5,27 @@ const email = 'm.bentho@gmail.com';
 const requestHref = `mailto:${email}?subject=${encodeURIComponent('Portfolio access request')}&body=${encodeURIComponent(
 	"Hi Maxime,\n\nI'd like to request access to your portfolio.\n\nName:\nCompany:\nContext:\n\nThanks!"
 )}`;
-
-// Figma deck (password protected in Figma). The password prompt is handled by Figma itself.
-const deckKey = 'e0dwTM7DLbpNC42dSOfnwC';
-const deckHref = `https://www.figma.com/deck/${deckKey}/portfolio--maxbentho?node-id=687-127&scaling=min-zoom&content-scaling=fixed`;
-const embedSrc = `https://embed.figma.com/deck/${deckKey}/portfolio--maxbentho?node-id=687-127&scaling=min-zoom&content-scaling=fixed&embed-host=maxbentho`;
 ---
 
 <Layout title="Portfolio — Maxime Bentho" description="Selected work 2018 – 2026. Password protected, request access by email.">
 	<div class="page">
 		<main class="split">
 			<section class="panel left">
-				<h3>
-					Sorry, not sorry. This portfolio contains confidential client work, so it is password protected.
-					<br><br>Drop me a line and I will send you the password : <a href={requestHref}>request access</a>.
-					<br><br>Already have it? <button type="button" class="link" data-open-viewer>View the portfolio</button>.
+				<h3>This portfolio contains confidential client work under NDA, so it is password protected.</h3>
+
+				<h3 class="continue" data-continue hidden>
+					<a href="/portfolio/view" data-continue-link>Continue to the portfolio →</a>
+				</h3>
+
+				<form class="access" method="post" action="/portfolio/unlock" data-access-form>
+					<label for="pf-password">Password</label>
+					<input id="pf-password" name="password" type="password" autocomplete="current-password" required autofocus />
+					<button type="submit" class="link" aria-label="Open the portfolio">→</button>
+					<p class="hint" data-denied hidden>That password doesn't work, please try again.</p>
+				</form>
+
+				<h3 class="request">
+					Don't have it? <a href={requestHref}>Request access</a> and I will send it to you.
 				</h3>
 			</section>
 
@@ -35,44 +41,31 @@ const embedSrc = `https://embed.figma.com/deck/${deckKey}/portfolio--maxbentho?n
 		</footer>
 	</div>
 
-	<div class="viewer" data-viewer hidden>
-		<div class="viewer-bar">
-			<h3>Portfolio — maxbentho.com</h3>
-			<h3>
-				<a href={deckHref} target="_blank" rel="noopener noreferrer">Open in Figma ↗</a> |
-				<button type="button" class="link" data-close-viewer>Close</button>
-			</h3>
-		</div>
-		<iframe
-			class="viewer-frame"
-			title="Portfolio — Maxime Bentho"
-			data-src={embedSrc}
-			allowfullscreen
-		></iframe>
-	</div>
 </Layout>
 
 <script>
-	const viewer = document.querySelector<HTMLElement>('[data-viewer]');
-	const frame = viewer?.querySelector<HTMLIFrameElement>('iframe');
+	const params = new URLSearchParams(location.search);
+	const field = document.querySelector<HTMLElement>('[data-access-form]')!;
+	const input = document.querySelector<HTMLInputElement>('#pf-password')!;
 
-	const open = () => {
-		if (!viewer || !frame) return;
-		if (!frame.src && frame.dataset.src) frame.src = frame.dataset.src;
-		viewer.hidden = false;
-		document.body.style.overflow = 'hidden';
-	};
-	const close = () => {
-		if (!viewer) return;
-		viewer.hidden = true;
-		document.body.style.overflow = '';
-	};
+	if (params.has('denied')) {
+		document.querySelector<HTMLElement>('[data-denied]')!.hidden = false;
+		field.classList.add('is-error');
+		input.focus();
+		input.addEventListener('input', () => field.classList.remove('is-error'), { once: true });
+		history.replaceState(null, '', '/portfolio');
+	}
 
-	document.querySelectorAll('[data-open-viewer]').forEach((el) => el.addEventListener('click', open));
-	document.querySelectorAll('[data-close-viewer]').forEach((el) => el.addEventListener('click', close));
-	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && viewer && !viewer.hidden) close();
-	});
+	// Already unlocked on this browser (the access cookie itself is HttpOnly): offer to continue
+	if (document.cookie.split('; ').includes('pf_ok=1') && !params.has('denied')) {
+		const box = document.querySelector<HTMLElement>('[data-continue]')!;
+		const link = box.querySelector<HTMLAnchorElement>('[data-continue-link]')!;
+		let last = 0;
+		try { last = parseInt(localStorage.getItem('pf_slide') || '0', 10); } catch {}
+		if (last > 1) { link.href = `/portfolio/view#${last}`; link.textContent = `Continue where you left off (${last}) →`; }
+		box.hidden = false;
+		document.querySelector<HTMLElement>('[data-access-form]')!.hidden = true;
+	}
 </script>
 
 <style>
@@ -160,33 +153,74 @@ const embedSrc = `https://embed.figma.com/deck/${deckKey}/portfolio--maxbentho?n
 		margin-right: var(--offset);
 	}
 
-	.viewer {
-		position: fixed;
-		inset: 0;
-		z-index: 1000;
-		display: flex;
-		flex-direction: column;
-		background: #ffffff;
+	.access,
+	.continue,
+	.request {
+		margin-top: 1.12em;
 	}
 
-	.viewer[hidden] {
+	.access[hidden],
+	.continue[hidden] {
 		display: none;
 	}
 
-	.viewer-bar {
-		font-size: var(--text-small);
-		letter-spacing: -0.0125em;
+	.access {
 		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: var(--offset);
-		padding-bottom: calc(var(--offset) / 2);
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25em 0.75em;
 	}
 
-	.viewer-frame {
-		flex: 1;
-		width: 100%;
+	.access label {
+		color: var(--grey);
+	}
+
+	.access input {
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		width: 12em;
+		padding: 0 0 2px;
 		border: 0;
+		border-bottom: 1px solid var(--grey);
+		border-radius: 0;
+		background: transparent;
+		outline: none;
+		transition: border-color 0.2s ease;
+	}
+
+	.access input:focus {
+		border-bottom-color: var(--ink);
+	}
+
+	.access button {
+		text-decoration: none;
+	}
+
+	.access.is-error input {
+		animation: shake 0.35s ease;
+		border-bottom-color: var(--ink);
+	}
+
+	.hint {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: var(--text-small);
+		color: var(--grey);
+	}
+
+	.request {
+		color: var(--grey);
+	}
+
+	.request a {
+		color: var(--ink);
+	}
+
+	@keyframes shake {
+		0%, 100% { transform: translateX(0); }
+		25% { transform: translateX(-6px); }
+		75% { transform: translateX(6px); }
 	}
 
 	@media (max-width: 768px) {

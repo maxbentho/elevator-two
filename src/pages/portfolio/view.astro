@@ -1,0 +1,504 @@
+---
+// Portfolio viewer — 16:9 slides exported from Figma at 2x, with the videos placed
+// exactly where they sit in Figma. Access is gated by /middleware.js (password cookie).
+import Layout from '../../layouts/Layout.astro';
+import { slides, DECK_WIDTH, DECK_HEIGHT, type DeckVideo } from '../../data/deck';
+
+const px = (n: number) => `${+n.toFixed(3)}px`;
+
+function videoStyles(v: DeckVideo) {
+	const [bx, by, bw, bh] = v.box;
+	const [cx, cy, cw, ch] = v.clip ?? v.box;
+	let w: number, h: number, l: number, t: number;
+	if (v.mode === 'crop' && v.crop) {
+		// Figma "Crop": the box shows video x ∈ [tx, tx+sx], y ∈ [ty, ty+sy]
+		const [sx, tx, sy, ty] = v.crop;
+		w = bw / sx; h = bh / sy; l = -tx * w; t = -ty * h;
+	} else {
+		// Figma "Fill": cover the box, centred, using the true display aspect ratio
+		const ar = v.ar ?? bw / bh;
+		if (ar > bw / bh) { h = bh; w = bh * ar; } else { w = bw; h = bw / ar; }
+		l = (bw - w) / 2; t = (bh - h) / 2;
+	}
+	return {
+		clip: `left:${px(cx)};top:${px(cy)};width:${px(cw)};height:${px(ch)}`,
+		box: `left:${px(bx - cx)};top:${px(by - cy)};width:${px(bw)};height:${px(bh)}${v.radius ? `;border-radius:${px(v.radius)}` : ''}`,
+		video: `left:${px(l)};top:${px(t)};width:${px(w)};height:${px(h)}`,
+	};
+}
+---
+
+<Layout title="Portfolio — Maxime Bentho" description="Work selection 2018 – 2026." noindex>
+	<div class="viewer" data-viewer style={`--w:${DECK_WIDTH};--h:${DECK_HEIGHT}`}>
+		<div class="stage" data-stage aria-live="polite">
+			{slides.map((s, i) => (
+				<section class="slide" data-slide={i} aria-label={`${i + 1} / ${slides.length} — ${s.title}`} hidden={i !== 0}>
+					<img class="slide-img" data-src={`/deck/s/${s.id}.png`} width={DECK_WIDTH} height={DECK_HEIGHT} alt={s.title} draggable="false" />
+					{s.videos?.map((v) => {
+						const st = videoStyles(v);
+						return (
+							<div class="clip" style={st.clip}>
+								<div class="box" style={st.box}>
+									<video data-src={`/deck/v/${v.src}.mp4`} style={st.video} muted loop playsinline preload="none" disablepictureinpicture></video>
+								</div>
+								{v.overlay && <img class="overlay" src={`/deck/v/${v.overlay}`} style={st.box} alt="" draggable="false" />}
+							</div>
+						);
+					})}
+					{s.links?.map((l) => (
+						<a class="hotspot" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={l.label}
+							style={`left:${px(l.box[0])};top:${px(l.box[1])};width:${px(l.box[2])};height:${px(l.box[3])}`}></a>
+					))}
+				</section>
+			))}
+		</div>
+
+		<a class="close" href="/portfolio" data-close aria-label="Close the portfolio">✕&nbsp;&nbsp;Close</a>
+
+		<nav class="bar" data-bar aria-label="Slide navigation">
+			<button type="button" data-prev aria-label="Previous slide">‹</button>
+			<span data-counter>1 / {slides.length}</span>
+			<button type="button" data-next aria-label="Next slide">›</button>
+			<span class="sep" aria-hidden="true"></span>
+			<button type="button" data-grid-toggle>Grid</button>
+			<button type="button" data-fullscreen>Fullscreen</button>
+		</nav>
+
+		<div class="grid" data-grid hidden>
+			<div class="grid-head">
+				<span>Portfolio — maxbentho.com</span>
+				<button type="button" data-grid-toggle>Close</button>
+			</div>
+			<ol class="grid-list">
+				{slides.map((s, i) => (
+					<li>
+						<button type="button" data-goto={i}>
+							<img data-thumb={`/deck/t/${s.id}.jpg`} width="640" height="360" alt="" />
+							<span>{String(i + 1).padStart(2, '0')} · {s.title}</span>
+						</button>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</Layout>
+
+<script>
+	const viewer = document.querySelector<HTMLElement>('[data-viewer]')!;
+	const stage = viewer.querySelector<HTMLElement>('[data-stage]')!;
+	const slideEls = Array.from(viewer.querySelectorAll<HTMLElement>('[data-slide]'));
+	const counter = viewer.querySelector<HTMLElement>('[data-counter]')!;
+	const bar = viewer.querySelector<HTMLElement>('[data-bar]')!;
+	const grid = viewer.querySelector<HTMLElement>('[data-grid]')!;
+	const fsBtn = viewer.querySelector<HTMLButtonElement>('[data-fullscreen]')!;
+	const total = slideEls.length;
+	const W = 1920, H = 1080;
+	let current = -1;
+
+	// --- scale the 1920×1080 stage to fit the window (like Figma's "fit") ---
+	const fit = () => {
+		const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+		stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+	};
+	window.addEventListener('resize', fit);
+	fit();
+
+	// --- loading: current slide + neighbours; videos only play on the active slide ---
+	const loadImage = (i: number) => {
+		const img = slideEls[i]?.querySelector<HTMLImageElement>('.slide-img');
+		if (img && !img.src && img.dataset.src) img.src = img.dataset.src;
+	};
+	const loadVideos = (i: number, preload: 'auto' | 'metadata') => {
+		slideEls[i]?.querySelectorAll<HTMLVideoElement>('video').forEach((v) => {
+			if (!v.src && v.dataset.src) { v.preload = preload; v.src = v.dataset.src; }
+		});
+	};
+
+	// Play reliably: retry once the video can play, and resume when the tab becomes visible again
+	const playVideo = (v: HTMLVideoElement) => {
+		v.muted = true;
+		v.play().catch(() => v.addEventListener('canplay', () => v.play().catch(() => {}), { once: true }));
+	};
+	document.addEventListener('visibilitychange', () => {
+		if (document.hidden || current < 0) return;
+		slideEls[current].querySelectorAll<HTMLVideoElement>('video').forEach(playVideo);
+	});
+
+	const go = (i: number) => {
+		i = Math.max(0, Math.min(total - 1, i));
+		if (i === current) return;
+		const prev = slideEls[current];
+		prev?.querySelectorAll('video').forEach((v) => v.pause());
+		if (prev) prev.hidden = true;
+
+		if (current === -1) slideEls.forEach((s, k) => { s.hidden = k !== i; });
+		current = i;
+		const el = slideEls[i];
+		loadImage(i);
+		loadVideos(i, 'auto');
+		el.hidden = false;
+		el.querySelectorAll<HTMLVideoElement>('video').forEach((v) => {
+			v.currentTime = 0;
+			playVideo(v);
+		});
+
+		[i + 1, i + 2, i - 1].forEach(loadImage);
+		loadVideos(i + 1, 'metadata');
+
+		counter.textContent = `${i + 1} / ${total}`;
+		history.replaceState(null, '', `#${i + 1}`);
+		try { localStorage.setItem('pf_slide', String(i + 1)); } catch {}
+	};
+	const next = () => go(current + 1);
+	const prev = () => go(current - 1);
+
+	// --- grid ---
+	const toggleGrid = (open = grid.hidden) => {
+		grid.hidden = !open;
+		if (open) {
+			grid.querySelectorAll<HTMLImageElement>('img[data-thumb]').forEach((img) => {
+				if (!img.src) img.src = img.dataset.thumb!;
+			});
+			grid.querySelector<HTMLElement>(`[data-goto="${current}"]`)?.focus();
+		}
+	};
+	viewer.querySelectorAll('[data-grid-toggle]').forEach((b) => b.addEventListener('click', () => toggleGrid()));
+	grid.querySelectorAll<HTMLElement>('[data-goto]').forEach((b) =>
+		b.addEventListener('click', () => { go(Number(b.dataset.goto)); toggleGrid(false); })
+	);
+
+	// --- fullscreen ---
+	const canFs = !!document.documentElement.requestFullscreen;
+	if (!canFs) fsBtn.hidden = true;
+	const toggleFs = () => {
+		if (!canFs) return;
+		if (document.fullscreenElement) document.exitFullscreen();
+		else document.documentElement.requestFullscreen().catch(() => {});
+	};
+	fsBtn.addEventListener('click', toggleFs);
+	document.addEventListener('fullscreenchange', () => {
+		fsBtn.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+	});
+
+	viewer.querySelector('[data-next]')!.addEventListener('click', next);
+	viewer.querySelector('[data-prev]')!.addEventListener('click', prev);
+
+	// --- keyboard ---
+	document.addEventListener('keydown', (e) => {
+		if (e.metaKey || e.ctrlKey || e.altKey) return;
+		// let Enter/Space activate a focused link or button normally
+		if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement).closest('a, button')) return;
+		if (!grid.hidden) {
+			if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') { e.preventDefault(); toggleGrid(false); }
+			return;
+		}
+		switch (e.key) {
+			case 'ArrowRight': case 'ArrowDown': case 'PageDown': case 'Enter':
+				e.preventDefault(); next(); break;
+			case ' ':
+				e.preventDefault(); e.shiftKey ? prev() : next(); break;
+			case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+				e.preventDefault(); prev(); break;
+			case 'Home': e.preventDefault(); go(0); break;
+			case 'End': e.preventDefault(); go(total - 1); break;
+			case 'f': case 'F': toggleFs(); break;
+			case 'g': case 'G': toggleGrid(true); break;
+			case 'Escape': if (!document.fullscreenElement) location.href = '/portfolio'; break;
+		}
+	});
+
+	// --- click / tap on the slide: right two thirds = next, left third = previous ---
+	stage.addEventListener('click', (e) => {
+		if ((e.target as HTMLElement).closest('a')) return; // contact links
+		const r = stage.getBoundingClientRect();
+		(e.clientX - r.left) < r.width / 3 ? prev() : next();
+	});
+
+	// --- swipe ---
+	let sx = 0, sy = 0;
+	stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+	stage.addEventListener('touchend', (e) => {
+		const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+		if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+	});
+
+	// --- controls fade out while idle ---
+	let idle: number | undefined;
+	const wake = () => {
+		viewer.classList.remove('is-idle');
+		clearTimeout(idle);
+		idle = window.setTimeout(() => viewer.classList.add('is-idle'), 2500);
+	};
+	['mousemove', 'touchstart', 'keydown'].forEach((t) => document.addEventListener(t, wake, { passive: true }));
+	[bar, viewer.querySelector('[data-close]')!].forEach((el) => el.addEventListener('mouseenter', () => clearTimeout(idle)));
+	if (matchMedia('(hover: none)').matches) viewer.classList.add('is-touch');
+	wake();
+
+	// --- start on the slide in the URL (#3), else the first ---
+	const slideFromHash = () => {
+		const n = parseInt(location.hash.slice(1), 10);
+		return Number.isFinite(n) ? n - 1 : 0;
+	};
+	window.addEventListener('hashchange', () => go(slideFromHash()));
+	go(slideFromHash());
+</script>
+
+<style>
+	:global(html), :global(body) {
+		height: 100%;
+		overflow: hidden;
+		background: #1e1e1e;
+	}
+
+	.viewer {
+		position: fixed;
+		inset: 0;
+		background: #1e1e1e;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	/* Stage is always 1920×1080 Figma units, scaled to fit the window */
+	.stage {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 1920px;
+		height: 1080px;
+		transform-origin: center center;
+		overflow: hidden;
+		background: #ffffff;
+		cursor: pointer;
+	}
+
+	.slide {
+		position: absolute;
+		inset: 0;
+	}
+
+	.slide[hidden] {
+		display: none;
+	}
+
+	.slide-img {
+		position: absolute;
+		inset: 0;
+		width: 1920px;
+		height: 1080px;
+		display: block;
+		pointer-events: none;
+	}
+
+	.clip,
+	.box,
+	.overlay,
+	.clip video {
+		position: absolute;
+	}
+
+	.clip,
+	.box {
+		overflow: hidden;
+	}
+
+	.clip video {
+		display: block;
+		object-fit: fill;
+		max-width: none;
+		background: transparent;
+		pointer-events: none;
+	}
+
+	.overlay {
+		pointer-events: none;
+	}
+
+	/* --- links on slides --- */
+	.hotspot {
+		position: absolute;
+		display: block;
+		cursor: pointer;
+		border-radius: 4px;
+	}
+
+	.hotspot:hover {
+		background: rgba(51, 51, 51, 0.06);
+	}
+
+	/* --- controls: dark translucent pills, readable on white and on dark slides --- */
+	.close,
+	.bar {
+		position: absolute;
+		z-index: 5;
+		display: flex;
+		align-items: center;
+		color: #ffffff;
+		font-size: var(--text-small);
+		letter-spacing: -0.0125em;
+		background: rgba(30, 30, 30, 0.82);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		border-radius: 999px;
+		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+		transition: opacity 0.3s ease, transform 0.3s ease;
+	}
+
+	.close {
+		top: 16px;
+		right: 16px;
+		height: 40px;
+		padding: 0 18px 0 16px;
+		text-decoration: none;
+	}
+
+	.bar {
+		left: 50%;
+		bottom: 16px;
+		transform: translateX(-50%);
+		height: 44px;
+		padding: 0 8px;
+		gap: 4px;
+		white-space: nowrap;
+	}
+
+	.bar button {
+		height: 32px;
+		min-width: 32px;
+		padding: 0 10px;
+		border-radius: 999px;
+	}
+
+	.bar [data-prev],
+	.bar [data-next] {
+		font-size: 22px;
+		line-height: 1;
+		padding: 0 6px 3px;
+	}
+
+	.close:hover,
+	.bar button:hover {
+		background-color: rgba(255, 255, 255, 0.14);
+	}
+
+	.sep {
+		width: 1px;
+		height: 18px;
+		margin: 0 4px;
+		background: rgba(255, 255, 255, 0.25);
+	}
+
+	/* idle (mouse still): the pill fades out, Close stays visible but quieter */
+	.viewer.is-idle .bar {
+		opacity: 0;
+		transform: translateX(-50%) translateY(8px);
+		pointer-events: none;
+	}
+
+	.viewer.is-idle .close {
+		opacity: 0.55;
+	}
+
+	.viewer.is-touch .bar,
+	.viewer.is-touch .close {
+		opacity: 1;
+		transform: translateX(-50%);
+		pointer-events: auto;
+	}
+
+	.viewer.is-touch .close {
+		transform: none;
+	}
+
+	.viewer.is-idle,
+	.viewer.is-idle .stage {
+		cursor: none;
+	}
+
+	.bar button {
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		background: none;
+		border: 0;
+		cursor: pointer;
+	}
+
+	.grid button {
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		background: none;
+		border: 0;
+		padding: 0;
+		cursor: pointer;
+	}
+
+	[data-counter] {
+		min-width: 64px;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* --- grid --- */
+	.grid {
+		position: absolute;
+		inset: 0;
+		overflow-y: auto;
+		background: #ffffff;
+		color: var(--ink);
+		padding: 2vw;
+	}
+
+	.grid[hidden] {
+		display: none;
+	}
+
+	.grid-head {
+		display: flex;
+		justify-content: space-between;
+		font-size: var(--text-body);
+		margin-bottom: 2vw;
+	}
+
+	.grid-head button:hover {
+		opacity: 0.7;
+	}
+
+	.grid-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 2vw 1.5vw;
+	}
+
+	.grid-list button {
+		display: block;
+		width: 100%;
+		text-align: left;
+		font-size: var(--text-small);
+		color: var(--grey);
+	}
+
+	.grid-list img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		background: #f2f2f2;
+		outline: 1px solid #e0e0e0;
+		margin-bottom: 8px;
+		transition: opacity 0.2s ease;
+	}
+
+	.grid-list button:hover img,
+	.grid-list button:focus-visible img {
+		opacity: 0.8;
+	}
+
+	.grid-list button:hover span,
+	.grid-list button:focus-visible span {
+		color: var(--ink);
+	}
+</style>

@@ -1,0 +1,110 @@
+# Maxime Bentho
+
+> French, Amsterdam-based digital product manager with 15+ years of experience across product, digital and experience. He works at the intersection of business, design and technology to bring products to life, from platforms and apps to full ecosystems, mostly for luxury, fashion and premium brands.
+
+## Profile
+
+- Name: Maxime Bentho
+- Role: Digital product manager (product lead, program manager)
+- Based in: Amsterdam, the Netherlands (French)
+- Experience: 15+ years in product, digital and experience
+- Availability: open to new projects
+- Website: https://maxbentho.com
+
+## What he does
+
+- Brings clarity to what a team builds, who it serves, and why it matters.
+- Connects business, design and tech so everything moves in the same direction.
+- Looks at the entire journey to create experiences and products that are efficient, relevant and remarkable.
+- Builds products used by large audiences, where design, technology and business meet real user needs.
+- Turns direction into delivery: helps teams move from ideas to shipped products with clear results.
+- Builds structure around new products, from platforms and apps to full ecosystems, to drive adoption, usage and measurable business value.
+
+## Expertise
+
+Product strategy, product discovery, roadmapping, e-commerce platforms, component and design systems, experience direction, agile delivery, stakeholder alignment, brand platforms, headless CMS projects.
+
+## Sectors
+
+Luxury and fashion, watches, footwear, yachting, travel, mobility, blockchain, wine and food.
+
+## Past clients
+
+Audley Travel, Brioni, Chanel, Dr. Martens, Etudes Studio, Hashgraph, Hublot, Koché, Louis Vuitton, Rolex, Suitsupply, Thom Browne, Tudor, Uber, Wajer.
+
+Agencies he has worked with or through include Period, DotDotDash, DEPT and Matchbox, as well as freelance engagements.
+
+## Selected projects
+
+Public summaries of selected work. Visuals and further details are in the password-protected portfolio.
+
+### Thom Browne — Inside the Frame. A system for brand, experience and growth
+- Agency: Period · Role: Product Lead · Sector: Luxury fashion
+- Scope: Discovery, product strategy, experience direction
+- Challenge: Thom Browne engaged Period to rethink its digital e-commerce platform to better support its brand ambition and omnichannel goals. Maxime oversaw the discovery phase, clarified the real problem space, and shaped a proposal aligned with business objectives and brand vision.
+- Approach: Discovery structured around three pillars: business, brand and experience. Through workshops, stakeholder and user interviews, he clarified goals, personas and ecosystem gaps, resulting in a product strategy map and a solid foundation for strategy, design and tech teams to frame a new brand positioning.
+- Result: A structured discovery playback anchored on a North Star vision and business outcomes. The key output was a new experience design direction that translated the brand vision into concrete user journeys, interaction principles and content structure under the concept "Inside the Frame", the foundation for a full replatforming initiative planned for 2026.
+
+### Wajer — From product to story
+- Agency: DotDotDash · Sector: Luxury yachting
+- Scope: Product roadmap, yacht configurator, brand platform
+- Challenge: Build on the recent launch of Wajer's platform by shaping new experiences and services. Wajer stands out in the yacht world for creating vessels ahead of their time, driven by one idea: sell the story, not the machine.
+- Approach: Partnered with Wajer's CMO to craft a bold roadmap connecting campaign, experience and commerce, and built the foundation for a yacht configurator, allowing anyone to explore new models while giving sales teams a powerful, personalised tool.
+- Result: The platform became a blueprint for how to grow a brand story through digital experience, positioning Wajer as a leader in blending technical excellence with emotional storytelling and customer trust within its industry.
+
+### Hashgraph — A new platform to increase awareness and foster partnerships
+- Agency: DEPT · Role: Program Manager · Sector: Blockchain
+- Scope: Brand identity, brand book, Framer platform
+- Challenge: Hashgraph Group (Hedera's blockchain) wanted to clarify its brand strategy while positioning a new platform to attract partnerships and community. Maxime coordinated a cross-functional team (brand strategist, lead designer, UX designer) to refine the brand identity, create a comprehensive brand book and launch a new Framer-based platform.
+- Approach: Partnered with Hashgraph's CMO to align on strategy and ensure stakeholder consensus during committee meetings. Responsibilities included team coordination, quality assurance of all deliverables, contributing to brand strategy development and supporting the brand book creation.
+- Result: The platform launch was well received by the Hashgraph Board, leading to several additional projects including rebranding initiatives and new platform feature releases.
+
+### Uber — An AI-powered SaaS solution for efficient copy proofing
+- Agency: DEPT · Sector: Mobility & delivery
+- Scope: AI copy-proofing SaaS, design system, proof of concept
+- Challenge: Uber managed content across 50+ markets through various touchpoints. Manual copy checks were error-prone and time-consuming, with each business line having unique requirements compiled in complex spreadsheets. DEPT proposed an AI solution to speed up review and ensure tone-of-voice compliance.
+- Approach: Delivered the platform on a tight timeline with a team of analysts, designers, developers and AI specialists. Partnered with Uber stakeholders to align on business value while developing the design system from initial interviews; the backend team validated the AI solution with a quick proof of concept.
+- Result: Positive feedback from the UK test market, accelerating copy checks while maintaining Uber's tone of voice and guidelines. The platform was then deployed to additional markets globally.
+
+### Rolex — A new platform for philanthropic initiatives and inspiring stories
+- Agency: Matchbox · Sector: Luxury watches
+- Scope: Philanthropy platform, React + headless CMS, 3D WebGL globe
+- Challenge: Rolex needed a digital platform to showcase its global philanthropic activities, raise awareness of its initiatives and host campaign launches over the years.
+- Approach: Partnered with design and tech teams to build the foundation: user journeys and roadmaps for a scalable React platform with a headless CMS, consistent with Rolex.com. The team created a 3D WebGL globe showcasing all initiatives, alongside social-media-like video interaction, which remain the platform's centrepieces.
+- Result: The platform received praise from multiple publications and now serves as the primary communication hub for all Rolex philanthropic campaigns and initiatives.
+
+### Tudor — A catalogue app enhancing retail sales in-store
+- Agency: Matchbox · Sector: Luxury watches
+- Scope: Retail catalogue app, roadmap, agile delivery
+- Challenge: Tudor needed an app to serve as a catalogue for retailers and drive in-store sales. With independent retailers lacking integrated communication, the project had a vague scope and tight timelines.
+- Approach: Partnered with Tudor's CMO to validate scenarios, then built the roadmap through customer journey mapping and technology selection via decision matrices. Created wireframes while coordinating designers and orchestrating agile sprints with the tech team.
+- Result: Version 1 launched in time for Baselworld, earning enthusiastic praise from Tudor's leadership. Executives greenlit version 2 and approved plans for worldwide deployment.
+
+### Chanel — A global e-commerce transformation with a focus on scalability
+- Engagement: Freelance · Role: Digital Product Owner · Sector: Luxury fashion & beauty
+- Scope: Global e-commerce platform, 50+ markets
+- Challenge: Chanel.com operated across three divisions, each with separate digital platforms and agendas. Project One aimed to unify all divisions under a single platform deployed across 50+ markets.
+- Approach: Facilitated platform development and rollout, working with business stakeholders and local teams to turn requirements into actionable roadmaps. Coordinated designers, analysts and developers to deliver e-service features aligned with the global roadmap, and implemented Agile Scrum to onboard new team members and scale the platform.
+- Result: The core model launched in May 2018 in the US, followed by rollouts across Europe and Asia. The unified platform enhanced the customer experience while significantly boosting revenue.
+
+### Koché — A first e-commerce experience focused on playful content
+- Engagement: Freelance · Sector: Fashion
+- Scope: First e-commerce platform, roadmap, content strategy
+- Challenge: Koché, the fashion brand founded by stylist Christelle Koché, needed its first e-commerce platform, keeping a distinctive identity that blends haute couture with streetwear.
+- Approach: Partnered with the CEO and creative team during discovery to define the roadmap and content strategy, then worked with a creative agency to deliver content while scoping and managing the V1 release as the brand's main stakeholder.
+- Result: The first version of the e-commerce platform launched, capturing Koché's strong Gen Z DNA and distinctive aesthetic. It helped the brand grow revenue, and Koché later signed a strategic licence partnership with OTB Group.
+
+### Soda Wine — Natural wine and event curation (side project)
+- Sector: Natural wine & events
+- Scope: eShop, Soda Stories, Super Bingo
+- Soda Wine is Maxime's own side business in Amsterdam, combining natural wine, food culture, design, storytelling and photography: an eShop with a small selection of natural wines from French producers, and a curator of events. It includes Soda Stories, interviews with Amsterdam creatives, and Super Bingo, a twist on bingo with prizes, food and of course wine.
+
+## Portfolio
+
+The full portfolio (2018 – 2026), with visuals and additional confidential projects, is password protected: https://maxbentho.com/portfolio. Access can be requested by email.
+
+## Contact
+
+- Email: m.bentho@gmail.com
+- LinkedIn: https://www.linkedin.com/in/maxbentho/
+- Instagram: https://www.instagram.com/maxbentho/

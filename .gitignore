@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # Vercel
 .vercel
+
+# Source exports (copies used by the site live in public/deck)
+Figma_export/
+videos/

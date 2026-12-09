@@ -6,7 +6,8 @@ const {
 	description = 'A French Amsterdam-based digital product manager with 15+ years of experience. I bring clarity to what we build, who it serves, and why it matters.',
 	image = '/favicon.png',
 	url,
-	type = 'website'
+	type = 'website',
+	noindex = false
 } = Astro.props;
 
 // Construct full URLs for social sharing
@@ -14,6 +15,26 @@ const baseUrl = Astro.site?.origin || (typeof Astro.url === 'object' ? Astro.url
 const currentUrl = url || Astro.url.href;
 const fullUrl = currentUrl.startsWith('http') ? currentUrl : new URL(currentUrl, baseUrl).href;
 const fullImageUrl = image.startsWith('http') ? image : new URL(image, baseUrl).href;
+
+// Structured profile for search engines and AI assistants (schema.org Person)
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Maxime Bentho',
+	url: 'https://maxbentho.com',
+	image: new URL('/maxime.jpg', baseUrl).href,
+	jobTitle: 'Digital Product Manager',
+	description:
+		'French, Amsterdam-based digital product manager with 15+ years of experience across product, digital and experience, connecting business, design and tech for luxury, fashion and premium brands.',
+	email: 'mailto:m.bentho@gmail.com',
+	nationality: 'French',
+	homeLocation: { '@type': 'Place', name: 'Amsterdam, the Netherlands' },
+	knowsAbout: [
+		'Product management', 'Product strategy', 'Product discovery', 'Roadmapping', 'E-commerce platforms',
+		'Design systems', 'Experience direction', 'Agile delivery', 'Luxury and fashion digital',
+	],
+	sameAs: ['https://www.linkedin.com/in/maxbentho/', 'https://www.instagram.com/maxbentho/'],
+};
 ---
 
 <!doctype html>
@@ -28,7 +49,10 @@ const fullImageUrl = image.startsWith('http') ? image : new URL(image, baseUrl).
 		<meta name="title" content={title} />
 		<meta name="description" content={description} />
 		<meta name="author" content="Maxime Bentho" />
-		
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		<link rel="alternate" type="text/plain" href="/llms.txt" title="Profile for AI assistants (llms.txt)" />
+		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
 		<!-- Open Graph / Facebook / LinkedIn -->
 		<meta property="og:type" content={type} />
 		<meta property="og:url" content={fullUrl} />
