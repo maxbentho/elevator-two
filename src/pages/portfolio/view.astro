@@ -3,6 +3,7 @@
 // exactly where they sit in Figma. Access is gated by /middleware.js (password cookie).
 import Layout from '../../layouts/Layout.astro';
 import { slides, DECK_WIDTH, DECK_HEIGHT, type DeckVideo } from '../../data/deck';
+import { slideText } from '../../data/slideText';
 
 const px = (n: number) => `${+n.toFixed(3)}px`;
 
@@ -34,6 +35,26 @@ function videoStyles(v: DeckVideo) {
 			{slides.map((s, i) => (
 				<section class="slide" data-slide={i} aria-label={`${i + 1} / ${slides.length} — ${s.title}`} hidden={i !== 0}>
 					<img class="slide-img" data-src={`/deck/s/${s.id}.png`} width={DECK_WIDTH} height={DECK_HEIGHT} alt={s.title} draggable="false" />
+					{slideText[s.id] && (
+						<div class="panel">
+							<div class="panel-flow">
+							<p class="panel-head"><span class="muted">{slideText[s.id].label}</span><br />{slideText[s.id].title}</p>
+							<div class="panel-body">
+								{slideText[s.id].paras.map((p) => (
+									<p>{p.label && <span class="muted">↳ {p.label} : </span>}{p.text}</p>
+								))}
+							</div>
+							</div>
+							<dl class="panel-table">
+								{slideText[s.id].table.map(([dt, dd, href]) => (
+									<div class="row">
+										<dt>{dt}</dt>
+										<dd>{href ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{dd}</a> : dd}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					)}
 					{s.videos?.map((v) => {
 						const st = videoStyles(v);
 						return (
@@ -311,6 +332,83 @@ function videoStyles(v: DeckVideo) {
 
 	.overlay {
 		pointer-events: none;
+	}
+
+	/* --- text column, rendered as HTML (measured on the Figma 2x renders) --- */
+	.panel {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 728px;
+		height: 1080px;
+		color: #333333;
+		font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+		font-size: 20px;
+		line-height: 22px;
+		letter-spacing: -0.0115em;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	.panel p {
+		margin: 0;
+	}
+
+	.panel .muted {
+		color: #adadad;
+	}
+
+	.panel-flow,
+	.panel-table {
+		position: absolute;
+		left: 29px;
+		width: 664px;
+	}
+
+	/* label + title, then the paragraphs two blank lines below (follows the title when it wraps) */
+	.panel-flow {
+		top: 28.5px;
+	}
+
+	.panel-body {
+		margin-top: 44.25px;
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+	}
+
+	.panel-table {
+		bottom: 29px;
+		margin: 0;
+		font-size: 16px;
+		line-height: 18px;
+		letter-spacing: -0.0115em;
+		border-bottom: 0.5px solid #e0e0e0;
+	}
+
+	.panel-table .row {
+		display: flex;
+		border-top: 0.5px solid #e0e0e0;
+		padding: 8.25px 0;
+	}
+
+	.panel-table dt {
+		flex: 0 0 165px;
+		color: #adadad;
+	}
+
+	.panel-table dd {
+		margin: 0;
+		flex: 1;
+	}
+
+	.panel-table a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.panel-table a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	/* --- links on slides --- */

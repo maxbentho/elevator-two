@@ -43,7 +43,6 @@ export const slides: DeckSlide[] = [
 	{
 		id: '01-about',
 		title: 'About',
-		links: [{ label: 'Email', href: 'mailto:m.bentho@gmail.com', box: [188, 1016, 172, 34] }],
 		videos: [{ src: 'about-intro', box: [728, 0, 1513.9, 1080], clip: [728, 0, 1192, 1080], mode: 'crop', crop: [0.838, 0.09825, 1, 0] }],
 	},
 	{
@@ -66,7 +65,7 @@ export const slides: DeckSlide[] = [
 		title: 'Thom Browne — Assets',
 		videos: [
 			{ src: 'tb-1', box: [791, 116, 710.8, 414.9], mode: 'fill', ar: 1.71429 },
-			{ src: 'tb-2', box: [1606, 295, 203.6, 414.3], mode: 'fill', ar: 0.50385 },
+			{ src: 'tb-2', box: [1606, 637, 203.6, 414.3], mode: 'fill', ar: 0.50385 },
 		],
 	},
 	{
@@ -128,7 +127,11 @@ export const slides: DeckSlide[] = [
 			{ src: 'rolex-2', box: [1362, 84.82, 460, 941.14], mode: 'crop', crop: [1, 0, 0.96775, 0.03225], radius: 30 },
 		],
 	},
-	{ id: '14-tudor', title: 'Tudor' },
+	{
+		id: '14-tudor',
+		title: 'Tudor',
+		videos: [{ src: 'tudor-scroll', box: [833.5, 169, 981, 738], mode: 'fill' }],
+	},
 	{
 		id: '15-tudor-assets',
 		title: 'Tudor — Assets',
@@ -162,12 +165,5 @@ export const slides: DeckSlide[] = [
 	{
 		id: '22-get-in-touch',
 		title: 'Get in touch',
-		links: [
-			{ label: 'Email', href: 'mailto:m.bentho@gmail.com', box: [188, 876, 172, 34] },
-			{ label: 'Phone', href: 'tel:+31611440341', box: [188, 911, 140, 34] },
-			{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/maxbentho/', box: [188, 946, 210, 34] },
-			{ label: 'Instagram', href: 'https://www.instagram.com/maxbentho/', box: [188, 981, 110, 34] },
-			{ label: 'Website', href: 'https://maxbentho.com', box: [188, 1016, 130, 34] },
-		],
 	},
 ];
