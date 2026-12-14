@@ -89,7 +89,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "DEPT"],
 			["Scope", "Brand identity, brand book, Framer platform"],
 			["Sector", "Blockchain"],
-			["Year", "2023 – 2024"],
+			["Year", "2024"],
 		],
 	},
 	'10-uber': {
@@ -105,7 +105,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "DEPT"],
 			["Scope", "AI copy-proofing SaaS, design system, POC"],
 			["Sector", "Mobility & delivery"],
-			["Year", "2023 – 2024"],
+			["Year", "2023"],
 		],
 	},
 	'12-rolex': {
@@ -121,7 +121,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Matchbox"],
 			["Scope", "Philanthropy platform, React + headless CMS, 3D WebGL globe"],
 			["Sector", "Luxury watches"],
-			["Year", "2019 – 2020"],
+			["Year", "2020"],
 		],
 	},
 	'14-tudor': {
@@ -137,7 +137,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Matchbox"],
 			["Scope", "Retail catalog app, roadmap, agile delivery"],
 			["Sector", "Luxury watches"],
-			["Year", "2019 – 2020"],
+			["Year", "2020"],
 		],
 	},
 	'16-chanel': {
@@ -153,7 +153,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Freelance"],
 			["Scope", "Global e-commerce platform, 50+ markets"],
 			["Sector", "Luxury fashion & beauty"],
-			["Year", "2017 – 2018"],
+			["Year", "2018"],
 		],
 	},
 	'18-koche': {
@@ -183,6 +183,7 @@ export const slideText: Record<string, SlideText> = {
 			['Agency', 'Side project'],
 			['Scope', 'eShop, Soda Stories, Super Bingo'],
 			['Sector', 'Natural wine & events'],
+			['Year', '2022'],
 		],
 	},
 	'22-get-in-touch': {
