@@ -89,7 +89,7 @@ Public summaries of selected work. Visuals and further details are in the passwo
 - Result: The core model launched in the US in May 2018, then rolled out across Europe and Asia. Across 50+ markets, the unified platform improved the customer experience, reduced churn by 5% through customer data and added several million euros in online revenue.
 
 ### Koché — A first e-commerce experience led by playful content
-- Engagement: Freelance · Sector: Fashion
+- Engagement: Freelance · Sector: Fashion · Year: 2019
 - Scope: First e-commerce platform, roadmap, content strategy
 - Challenge: Koché, the fashion house founded by Christelle Koché, had no online store. It needed one that would sell while staying true to an identity that blends haute couture and streetwear, aimed at a Gen Z audience.
 - Approach: He led discovery with the CEO and creative team to define the product vision, the roadmap and a content-led commerce strategy. He scoped the V1 as an MVP, made the build and partner choices, and owned the release end to end as the brand's product lead.

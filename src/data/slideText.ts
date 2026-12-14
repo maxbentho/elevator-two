@@ -169,6 +169,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Freelance"],
 			["Scope", "First e-commerce platform, roadmap, content strategy"],
 			["Sector", "Fashion"],
+			["Year", "2019"],
 		],
 	},
 	'20-soda-wine': {
