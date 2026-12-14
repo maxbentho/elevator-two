@@ -41,6 +41,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Build in Amsterdam"],
 			["Scope", "Global e-commerce flagship, roadmap, component system"],
 			["Sector", "Footwear & fashion"],
+			["Year", "2026"],
 		],
 	},
 	'04-thom-browne': {
@@ -56,6 +57,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Period"],
 			["Scope", "Discovery, product strategy, experience direction"],
 			["Sector", "Luxury fashion"],
+			["Year", "2025"],
 		],
 	},
 	'06-wajer': {
@@ -71,6 +73,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "DotDotDash"],
 			["Scope", "Product roadmap, yacht configurator, brand platform"],
 			["Sector", "Luxury yachting"],
+			["Year", "2025"],
 		],
 	},
 	'08-hashgraph': {
@@ -86,6 +89,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "DEPT"],
 			["Scope", "Brand identity, brand book, Framer platform"],
 			["Sector", "Blockchain"],
+			["Year", "2023 – 2024"],
 		],
 	},
 	'10-uber': {
@@ -101,6 +105,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "DEPT"],
 			["Scope", "AI copy-proofing SaaS, design system, POC"],
 			["Sector", "Mobility & delivery"],
+			["Year", "2023 – 2024"],
 		],
 	},
 	'12-rolex': {
@@ -116,6 +121,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Matchbox"],
 			["Scope", "Philanthropy platform, React + headless CMS, 3D WebGL globe"],
 			["Sector", "Luxury watches"],
+			["Year", "2019 – 2020"],
 		],
 	},
 	'14-tudor': {
@@ -131,6 +137,7 @@ export const slideText: Record<string, SlideText> = {
 			["Agency", "Matchbox"],
 			["Scope", "Retail catalog app, roadmap, agile delivery"],
 			["Sector", "Luxury watches"],
+			["Year", "2019 – 2020"],
 		],
 	},
 	'16-chanel': {
@@ -139,13 +146,14 @@ export const slideText: Record<string, SlideText> = {
 		paras: [
 			{ label: "Challenge", text: "Chanel.com ran on three separate platforms, one per division, each with its own agenda. Project One set out to unify them into a single core platform and deploy it to 50+ markets: a programme of 250+ people across three continents." },
 			{ label: "Approach", text: "As Digital Product Owner, I owned the e-services scope of the core platform (online appointment booking, wishlists, live chat). I turned the needs of business stakeholders and local markets into a prioritised backlog and roadmap, arbitrating between global consistency and local requirements. I set up Scrum to scale the team and keep delivery pace as the platform rolled out market by market." },
-			{ label: "Result", text: "The core model launched in the US in May 2018, then rolled out across Europe and Asia. Across 50+ markets, the unified platform improved the customer experience and added several million euros in online revenue." },
+			{ label: "Result", text: "The core model launched in the US in May 2018, then rolled out across Europe and Asia. Across 50+ markets, the unified platform improved the customer experience, reduced churn by 5% through customer data and added several million euros in online revenue." },
 		],
 		table: [
 			["Client", "Chanel"],
 			["Agency", "Freelance"],
 			["Scope", "Global e-commerce platform, 50+ markets"],
 			["Sector", "Luxury fashion & beauty"],
+			["Year", "2017 – 2018"],
 		],
 	},
 	'18-koche': {

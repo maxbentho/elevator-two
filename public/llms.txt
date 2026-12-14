@@ -40,53 +40,53 @@ Agencies he has worked with or through include Period, DotDotDash, DEPT and Matc
 Public summaries of selected work. Visuals and further details are in the password-protected portfolio.
 
 ### Thom Browne — Inside the Frame. A product vision for brand, experience and growth
-- Agency: Period · Role: Product Lead · Sector: Luxury fashion
+- Agency: Period · Role: Product Lead · Sector: Luxury fashion · Year: 2025
 - Scope: Discovery, product strategy, experience direction
 - Challenge: Thom Browne's e-commerce platform no longer supported its brand ambition or its omnichannel goals. As Product Lead, he led the discovery to define the real problem space and the product strategy before any replatforming decision.
 - Approach: He framed discovery around three lenses (business, brand and experience) and ran stakeholder workshops and user interviews to identify goals, personas and gaps across the customer journey. He synthesised the findings into a product strategy map, opportunity areas and success metrics, giving design and engineering a clear, prioritised direction.
 - Result: He defined a North Star vision tied to business outcomes, translated into key user journeys, interaction principles and content structure under the concept "Inside the Frame." The strategy was adopted by the client and became the foundation and business case for a full replatforming programme planned for 2026.
 
 ### Wajer — From Product to Story
-- Agency: DotDotDash · Sector: Luxury yachting
+- Agency: DotDotDash · Sector: Luxury yachting · Year: 2025
 - Scope: Product roadmap, yacht configurator, brand platform
 - Challenge: After the launch of its new platform, Wajer needed digital products that would turn brand interest into qualified sales leads, in a market where a yacht sells on story, not specs.
 - Approach: With Wajer's CMO, he defined a product roadmap linking campaign, experience and commerce, and prioritised a yacht configurator as the core bet. He scoped it for two users: prospects exploring and personalising a model online, and sales teams using it as a selling tool in client conversations.
 - Result: The new experience lifted engagement by 34% and session duration by 17%. The configurator became the base of Wajer's digital sales journey and the template for how the brand turns storytelling into pipeline.
 
 ### Hashgraph — A new platform to drive awareness and partnerships
-- Agency: DEPT · Role: Program Manager · Sector: Blockchain
+- Agency: DEPT · Role: Program Manager · Sector: Blockchain · Year: 2023 – 2024
 - Scope: Brand identity, brand book, Framer platform
 - Challenge: Hashgraph Group, part of the Hedera ecosystem, had an unclear positioning and no platform able to attract partners and a community. He led the product side of the programme: brand positioning, a new identity and a new web platform, with a cross-functional team of strategy, design and UX.
 - Approach: With the CMO, he defined the platform's goals and target audiences (partners, developers, community) and turned them into scope, priorities and release plan. He chose Framer so marketing could publish without engineering, aligned the board and steering committee on key decisions, and owned the quality bar of everything shipped.
 - Result: The platform launched and was endorsed by the Hashgraph board, which led to a follow-up roadmap: rebranding initiatives and new platform features.
 
 ### Uber — An AI-powered SaaS tool for copy proofing at scale
-- Agency: DEPT · Sector: Mobility & delivery
+- Agency: DEPT · Sector: Mobility & delivery · Year: 2023 – 2024
 - Scope: AI copy-proofing SaaS, design system, proof of concept
 - Challenge: Uber's content teams checked copy across 50+ markets by hand, against tone-of-voice rules spread across spreadsheets that differed by business line. The process was slow, error-prone and impossible to scale.
 - Approach: He led the product from zero to launch: user interviews with content teams to map the review workflow and pain points, definition of the MVP, and an early AI proof of concept to de-risk technical feasibility before committing the build. He prioritised the backlog with analysts, designers, developers and AI specialists, and kept Uber stakeholders aligned on the business value at each milestone.
 - Result: Piloted in the UK, the tool cut copy review time by half while enforcing Uber's tone of voice, then rolled out to additional markets worldwide.
 
 ### Rolex — A platform for Rolex's philanthropic initiatives and stories
-- Agency: Matchbox · Sector: Luxury watches
+- Agency: Matchbox · Sector: Luxury watches · Year: 2019 – 2020
 - Scope: Philanthropy platform, React + headless CMS, 3D WebGL globe
 - Challenge: Rolex had no single destination for its global philanthropic programmes. It needed a platform to raise awareness and host successive campaign launches for years to come, without a rebuild each time.
 - Approach: He defined the product vision, user journeys and roadmap, and made the architecture choice with engineering: a React platform with a headless CMS so editorial teams could launch campaigns autonomously, consistent with Rolex.com. He prioritised two signature features to drive engagement: an interactive 3D globe mapping every initiative and a social-style video experience.
 - Result: The platform launched to praise from the press and reached a Net Promoter Score of 51. Rolex.org is now the primary hub for all Rolex philanthropic campaigns.
 
 ### Tudor — An iPad app to drive in-store sales
-- Agency: Matchbox · Sector: Luxury watches
+- Agency: Matchbox · Sector: Luxury watches · Year: 2019 – 2020
 - Scope: Retail catalogue app, roadmap, agile delivery
 - Challenge: Tudor's independent retailers had no shared tool to present the collection and sell in store. The scope was vague and the deadline fixed: Baselworld.
 - Approach: He framed the problem with Tudor's CMO through in-store selling scenarios, then mapped the retailer and customer journeys to define an MVP. He led technology selection with decision matrices, wireframed the core flows (catalogue, product detail, wishlist, watch configurator) and ran delivery in agile sprints to ship on time.
 - Result: v1 launched on time for Baselworld. On that result, leadership approved v2 and a worldwide rollout to the retail network.
 
 ### Chanel — A global e-commerce platform built to scale
-- Engagement: Freelance · Role: Digital Product Owner · Sector: Luxury fashion & beauty
+- Engagement: Freelance · Role: Digital Product Owner · Sector: Luxury fashion & beauty · Year: 2017 – 2018
 - Scope: Global e-commerce platform, 50+ markets
 - Challenge: Chanel.com ran on three separate platforms, one per division, each with its own agenda. Project One set out to unify them into a single core platform and deploy it to 50+ markets: a programme of 250+ people across three continents.
 - Approach: As Digital Product Owner, he owned the e-services scope of the core platform (online appointment booking, wishlists, live chat). He turned the needs of business stakeholders and local markets into a prioritised backlog and roadmap, arbitrating between global consistency and local requirements. He set up Scrum to scale the team and keep delivery pace as the platform rolled out market by market.
-- Result: The core model launched in the US in May 2018, then rolled out across Europe and Asia. Across 50+ markets, the unified platform improved the customer experience and added several million euros in online revenue.
+- Result: The core model launched in the US in May 2018, then rolled out across Europe and Asia. Across 50+ markets, the unified platform improved the customer experience, reduced churn by 5% through customer data and added several million euros in online revenue.
 
 ### Koché — A first e-commerce experience led by playful content
 - Engagement: Freelance · Sector: Fashion
