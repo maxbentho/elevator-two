@@ -29,8 +29,9 @@ function videoStyles(v: DeckVideo) {
 }
 ---
 
-<Layout title="Portfolio — Maxime Bentho" description="Work selection 2018 – 2026." noindex>
+<Layout title="Portfolio — Maxime Bentho" description="Work selection 2018 – 2026." noindex immersive>
 	<div class="viewer" data-viewer style={`--w:${DECK_WIDTH};--h:${DECK_HEIGHT}`}>
+		<div class="safe" data-safe aria-hidden="true"></div>
 		<div class="stage" data-stage aria-live="polite">
 			{slides.map((s, i) => (
 				<section class="slide" data-slide={i} aria-label={`${i + 1} / ${slides.length} — ${s.title}`} hidden={i !== 0}>
@@ -75,6 +76,7 @@ function videoStyles(v: DeckVideo) {
 		</div>
 
 		<a class="close" href="/portfolio" data-close aria-label="Close the portfolio">✕&nbsp;&nbsp;Close</a>
+		<p class="fs-hint" data-fs-hint hidden>Swipe up for full screen</p>
 
 		<nav class="bar" data-bar aria-label="Slide navigation">
 			<button type="button" data-prev aria-label="Previous slide">‹</button>
@@ -102,6 +104,8 @@ function videoStyles(v: DeckVideo) {
 			</ol>
 		</div>
 	</div>
+	<!-- on phones, a little room to scroll lets Safari hide its bars in landscape -->
+	<div class="scroll-room" aria-hidden="true"></div>
 </Layout>
 
 <script>
@@ -117,11 +121,17 @@ function videoStyles(v: DeckVideo) {
 	let current = -1;
 
 	// --- scale the 1920×1080 stage to fit the window (like Figma's "fit") ---
+	const safe = viewer.querySelector<HTMLElement>('[data-safe]')!;
 	const fit = () => {
-		const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+		const r = safe.getBoundingClientRect(); // window minus notch / home indicator
+		const s = Math.min(r.width / W, r.height / H);
+		stage.style.left = `${r.left + r.width / 2}px`;
+		stage.style.top = `${r.top + r.height / 2}px`;
 		stage.style.transform = `translate(-50%, -50%) scale(${s})`;
 	};
 	window.addEventListener('resize', fit);
+	window.visualViewport?.addEventListener('resize', fit);
+	window.addEventListener('orientationchange', () => setTimeout(fit, 300));
 	fit();
 
 	// --- loading: current slide + neighbours; videos only play on the active slide ---
@@ -229,8 +239,15 @@ function videoStyles(v: DeckVideo) {
 	});
 
 	// --- click / tap on the slide: right two thirds = next, left third = previous ---
+	const isTouch = matchMedia('(hover: none)').matches;
+	const landscape = () => matchMedia('(orientation: landscape)').matches;
 	stage.addEventListener('click', (e) => {
 		if ((e.target as HTMLElement).closest('a')) return; // contact links
+		// Android & co: first tap in landscape goes full screen (iPhone Safari has no fullscreen API)
+		if (isTouch && canFs && landscape() && !document.fullscreenElement) {
+			document.documentElement.requestFullscreen().catch(() => {});
+			return;
+		}
 		const r = stage.getBoundingClientRect();
 		(e.clientX - r.left) < r.width / 3 ? prev() : next();
 	});
@@ -255,6 +272,16 @@ function videoStyles(v: DeckVideo) {
 	if (matchMedia('(hover: none)').matches) viewer.classList.add('is-touch');
 	wake();
 
+	// --- iPhone landscape: hint to swipe up once so Safari hides its bars ---
+	const hint = viewer.querySelector<HTMLElement>('[data-fs-hint]')!;
+	const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
+	const updateHint = () => {
+		const barsShown = window.innerHeight < Math.min(screen.width, screen.height) - 24;
+		hint.hidden = !(isTouch && !canFs && !standalone && landscape() && window.scrollY < 10 && barsShown);
+	};
+	['resize', 'scroll', 'orientationchange'].forEach((t) => window.addEventListener(t, () => setTimeout(updateHint, 150), { passive: true }));
+	updateHint();
+
 	// --- start on the slide in the URL (#3), else the first ---
 	const slideFromHash = () => {
 		const n = parseInt(location.hash.slice(1), 10);
@@ -269,6 +296,57 @@ function videoStyles(v: DeckVideo) {
 		height: 100%;
 		overflow: hidden;
 		background: #1e1e1e;
+	}
+
+	/* phones: let the page scroll a little so Safari can collapse its bars (viewer stays fixed) */
+	.scroll-room {
+		display: none;
+	}
+
+	@media (hover: none) {
+		:global(html),
+		:global(body) {
+			height: auto;
+			overflow: visible;
+			overscroll-behavior: none;
+		}
+
+		.scroll-room {
+			display: block;
+			height: calc(100lvh + 160px);
+		}
+	}
+
+	/* safe area = window minus notch / home indicator; the stage is fitted inside it */
+	.safe {
+		position: absolute;
+		top: env(safe-area-inset-top);
+		right: env(safe-area-inset-right);
+		bottom: env(safe-area-inset-bottom);
+		left: env(safe-area-inset-left);
+		pointer-events: none;
+	}
+
+	.fs-hint {
+		position: absolute;
+		z-index: 6;
+		left: 50%;
+		top: calc(12px + env(safe-area-inset-top));
+		transform: translateX(-50%);
+		margin: 0;
+		padding: 8px 14px;
+		color: #ffffff;
+		font-size: 13px;
+		background: rgba(30, 30, 30, 0.82);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		border-radius: 999px;
+		pointer-events: none;
+		white-space: nowrap;
+	}
+
+	.fs-hint[hidden] {
+		display: none;
 	}
 
 	.viewer {
@@ -442,8 +520,8 @@ function videoStyles(v: DeckVideo) {
 	}
 
 	.close {
-		top: 16px;
-		right: 16px;
+		top: calc(16px + env(safe-area-inset-top));
+		right: calc(16px + env(safe-area-inset-right));
 		height: 40px;
 		padding: 0 18px 0 16px;
 		text-decoration: none;
@@ -451,7 +529,7 @@ function videoStyles(v: DeckVideo) {
 
 	.bar {
 		left: 50%;
-		bottom: 16px;
+		bottom: calc(16px + env(safe-area-inset-bottom));
 		transform: translateX(-50%);
 		height: 44px;
 		padding: 0 8px;

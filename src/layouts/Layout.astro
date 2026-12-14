@@ -7,7 +7,9 @@ const {
 	image = '/favicon.png',
 	url,
 	type = 'website',
-	noindex = false
+	noindex = false,
+	// immersive: dark, edge-to-edge page (portfolio viewer) — fills the notch area and tints the browser bars
+	immersive = false
 } = Astro.props;
 
 // Construct full URLs for social sharing
@@ -41,7 +43,7 @@ const personJsonLd = {
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content={immersive ? 'width=device-width, initial-scale=1, viewport-fit=cover' : 'width=device-width, initial-scale=1'} />
 		<meta name="generator" content={Astro.generator} />
 		
 		<!-- Primary Meta Tags -->
@@ -91,7 +93,11 @@ const personJsonLd = {
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
 		
 		<!-- Additional Meta Tags -->
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content={immersive ? '#1e1e1e' : '#ffffff'} />
+		{immersive && <meta name="apple-mobile-web-app-capable" content="yes" />}
+		{immersive && <meta name="mobile-web-app-capable" content="yes" />}
+		{immersive && <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />}
+		{immersive && <meta name="apple-mobile-web-app-title" content="Portfolio" />}
 		<meta name="msapplication-TileColor" content="#ffffff" />
 		<meta name="msapplication-TileImage" content="/favicon.png" />
 		
