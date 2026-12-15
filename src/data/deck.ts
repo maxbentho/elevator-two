@@ -64,8 +64,8 @@ export const slides: DeckSlide[] = [
 		id: '05-thom-browne-assets',
 		title: 'Thom Browne — Assets',
 		videos: [
-			{ src: 'tb-runway', box: [998, 55, 690, 403], mode: 'fill', ar: 1.71429 },
-			{ src: 'tb-yearbook', box: [998, 604, 690, 403], mode: 'fill', ar: 1.71429 },
+			{ src: 'tb-runway', box: [998, 81, 690, 403], mode: 'fill', ar: 1.71429 },
+			{ src: 'tb-yearbook', box: [998, 598, 690, 403], mode: 'fill', ar: 1.71429 },
 		],
 	},
 	{
