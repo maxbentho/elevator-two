@@ -72,5 +72,7 @@ export default async function middleware(request) {
 	if (url.pathname.startsWith('/deck/')) {
 		return new Response('Unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } });
 	}
-	return redirect('/portfolio');
+	// No valid access (e.g. the password changed): drop the "already unlocked" flag too,
+	// otherwise the gate page keeps showing "Continue" instead of the password field.
+	return redirect('/portfolio', { 'Set-Cookie': 'pf_ok=; Path=/; Max-Age=0; SameSite=Lax' });
 }
